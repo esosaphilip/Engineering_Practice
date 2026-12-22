@@ -92,35 +92,3 @@ def test_invoice_total(invoice_normal):
     assert result == 1240
 
 
-
-@pytest.fixture
-def team():
-    return {"name": "Lagos FC", "points": 10}
-
-def test_win_adds_three_points(team):
-    team["points"] += 3
-    assert team["points"] == 13
-
-def test_team_starts_with_ten_points(team):
-    assert team["points"] == 10
-
-@pytest.fixture
-def cart():
-    print("\nmaking a new cart")
-    return {"total": 100}
-
-
-def test_add_item(cart):
-    cart["total"] += 50
-    assert cart["total"] == 150
-
-def test_discount(cart):
-    result = cart["total"] * 0.9
-
-    assert result == 90
-
-
-def test_cart_starts_at_100(cart):
-    assert cart["total"] == 100
-
-
