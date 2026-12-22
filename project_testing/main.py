@@ -2,6 +2,8 @@
 from calculator import multiply
 
 from app.invoices import calculate_gross_invoice_total
+from app.config import VAT_RATE
+
 import logging
 
 logging.basicConfig(level=logging.ERROR)
@@ -32,7 +34,7 @@ invoicesa3 = [
 
 
 if __name__ == "__main__":
-    ad = calculate_gross_invoice_total(invoicesa3, 7)
+    ad = calculate_gross_invoice_total(invoicesa3, VAT_RATE)
     total = multiply(20, 30)
     print(total)
     print(ad)
