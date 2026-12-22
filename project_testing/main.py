@@ -1,9 +1,10 @@
 
 from calculator import multiply
 
-from project_testing.app.invoices import calculate_gross_invoice_total
+from app.invoices import calculate_gross_invoice_total
+import logging
 
-
+logging.basicConfig(level=logging.ERROR)
 
 invoicesa3 = [
     {

@@ -1,5 +1,9 @@
 
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 def calculate_vat(vat_percentage: float, invoice: dict) -> float:
      net_amount = invoice["net_amount"]
      vat = (vat_percentage / 100) * net_amount
@@ -44,7 +48,8 @@ def calculate_gross_invoice_total(invoices: list[dict], vat_percentage: float) -
             processed_count += 1
         except ValueError as error:
 
-            print(f"Skipping {invoice['invoice_number']}: {error}")
+            #print(f"Skipping {invoice['invoice_number']}: {error}")
+            logger.warning(f"Skipping {invoice['invoice_number']}: {error}")
             failed_invoices.append({
 
                 "invoice_number": invoice['invoice_number'],
