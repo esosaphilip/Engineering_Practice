@@ -1,5 +1,6 @@
 from config import validate_open_hours
 import logging
+from models import Order
 
 logger = logging.getLogger(__name__)
 
@@ -18,16 +19,20 @@ def validate_order(quantity, price):
 def make_order(item, quantity, price) -> float:
     validate_open_hours()
     validate_order(quantity, price)
+    order = Order(item, quantity, price)
 
-    order = {
+    stru = {
         "item": item,
         "quantity":quantity,
         "price": price
     }
+    
+    total_amount = order.totals(quantity, price)
 
-    total = order["quantity"] * order["price"]
+    return total_amount
 
-    return total
+
+
 def make_batch_order(orders: list[dict]) -> dict:
     total = 0.0
     processed_count = 0

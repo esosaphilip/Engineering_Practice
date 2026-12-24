@@ -3,6 +3,19 @@
 import pytest
 
 from coffeeshop import make_batch_order, make_order
+from models import Order
+
+
+
+
+
+@pytest.fixture(autouse=True)
+def shop_is_open(monkeypatch):
+    # the opening-hours check does nothing during tests
+    monkeypatch.setattr("coffeeshop.validate_open_hours", lambda: None)
+
+
+
 
 @pytest.fixture
 def batch_order():
@@ -36,3 +49,11 @@ def test_batch_order_report(batch_order):
     # check the report: total 40, and the failed order
     assert result["total"] == 40
     assert result["failed_orders"] == [{"item": "Machiato Large", "error": "please add Quantity." }]
+
+
+def test_create_order():
+   with pytest.raises(ValueError) as error:
+    Order("Latte", 0, 4.5)
+
+   assert  str(error.value) == "please add Quantity."
+   
