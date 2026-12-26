@@ -8,7 +8,11 @@ order["quantiy"]          # typo → KeyError, but only when this line runs
 
 A dict has no fixed shape. Python, VS Code and your teammates can't see which keys an order must have, so mistakes only show up at runtime.
 
+A dataclass keeps the shape of the data, and __post_init__ lets you validate it at the moment it is created.
+
+
 A dataclass describes the shape once:
+
 
 python
 from dataclasses import dataclass
